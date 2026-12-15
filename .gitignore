@@ -5,3 +5,6 @@
 # build artifacts
 *.so
 *.o
+
+# benchmark results (temporary)
+.perf/

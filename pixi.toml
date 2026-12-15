@@ -101,3 +101,8 @@ bench-matmul            = { cmd = "mojo -I . benches/matmul.mojo",              
 bench-attention         = { cmd = "mojo -I . benches/attention/dispatch.mojo", depends-on = ["ensure-gpu"] }
 bench-attention-generic = { cmd = "mojo -I . benches/attention/generic.mojo",   depends-on = ["ensure-gpu"] }
 bench-attention-apple   = { cmd = "mojo -I . benches/attention/apple.mojo",     depends-on = ["ensure-gpu"] }
+
+# Temporary solution to monitor performance regressions
+bench-networks          = { cmd = "mojo -I . benches/networks.mojo", depends-on = ["ensure-gpu"], description = "Temporary: network step times" }
+perf-baseline           = { cmd = "mkdir -p .perf && mojo -I . benches/networks.mojo -o .perf/base.csv", depends-on = ["ensure-gpu"], description = "Temporary: save the network baseline to .perf/base.csv" }
+test-perf               = { cmd = "mojo -I . benches/networks.mojo -o .perf/now.csv && mojo scripts/bench_compare.mojo .perf/base.csv .perf/now.csv", depends-on = ["ensure-gpu"], description = "Temporary: fail if a network is >10% slower than .perf/base.csv" }
